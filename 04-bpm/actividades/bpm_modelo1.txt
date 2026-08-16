@@ -1,0 +1,83 @@
+# Guía Paso a Paso: Modelado del Proceso de Inscripción (Facultad de Ciencias UCV) en Bonita Studio
+
+Esta guía detalla cómo trasladar los requerimientos del caso de estudio a notación BPMN utilizando Bonita Studio.
+
+## Fase 0: Preparación del Lienzo (Pool y Carriles)
+Lo primero es organizar a los actores del proceso. En Bonita, arrastra un **Pool** (Proceso) al lienzo en blanco.
+1. Haz doble clic en el nombre del Pool y cámbialo a **"Proceso de Inscripción UCV"**.
+2. Arrastra **Carriles (Swimlanes)** desde la paleta hacia el Pool para crear 4 filas horizontales. Nómbralos de la siguiente manera:
+   * **Estudiante** (Usuario final).
+   * **Sistema CONEST** (Para las tareas automáticas y en línea).
+   * **Sra. Úrsula - Escuela** (Para recepción de cartas y cambios físicos).
+   * **Operador - Taquilla** (Para confirmaciones e interacciones presenciales).
+
+---
+
+## Fase 1: Inicio y Selección de Materias
+1. **Evento de Inicio (Círculo Verde):** Colócalo en el carril del **Estudiante**. Nómbralo *"Inicio de Inscripción"*.
+2. **Tarea de Usuario:** Arrastra una tarea desde el inicio al carril del **Sistema CONEST**. Nómbrala *"Seleccionar materias a inscribir"*. (La ejecuta el estudiante, pero ocurre dentro de la plataforma).
+3. **Compuerta Exclusiva (Rombo con una 'X'):** Conecta la tarea anterior a esta compuerta en el carril de CONEST. Nómbrala *"¿Requiere revisión especial?"*.
+   * De esta compuerta saldrán **tres flechas (flujos de secuencia)**.
+
+---
+
+## Fase 2: Casos Especiales (Tesis, Seminarios y Extracréditos)
+Configura los 3 caminos que salen de la compuerta anterior:
+
+* **Camino 1: Inscripción Normal.** 
+  * Flecha directa hacia la fase de pagos (la veremos en la Fase 3).
+* **Camino 2: Tesis / Seminario.**
+  * Lleva la flecha al carril de la **Sra. Úrsula - Escuela**.
+  * Añade una Tarea de Usuario: *"Recibir y procesar solicitud de Tesis/Seminario (Presencial)"*.
+* **Camino 3: Excede Créditos.**
+  * Lleva la flecha al carril del **Estudiante**. Añade la Tarea: *"Redactar y entregar carta de solicitud de extracréditos (Físico)"*.
+  * Conecta esta tarea al carril de la **Sra. Úrsula - Escuela** con la Tarea: *"Evaluar solicitud de extracréditos"*.
+
+**Unificación:** Los caminos 2 y 3 deben conectarse a una nueva **Compuerta Exclusiva** en el carril de la Sra. Úrsula llamada *"¿Aprobado?"*. 
+* Si es **NO**, la flecha regresa a la tarea *"Seleccionar materias a inscribir"*.
+* Si es **SÍ**, la flecha avanza a la siguiente fase (Fase de Pagos), uniéndose con el "Camino 1".
+
+---
+
+## Fase 3: Proceso de Pago (Única Transacción)
+Todos los flujos aprobados convergen aquí.
+1. **Tarea de Usuario:** En el carril del **Estudiante**, coloca *"Seleccionar método de pago y monto"*.
+2. **Compuerta Exclusiva (XOR):** En el carril de **CONEST**, coloca *"Método de pago elegido"*. Saldrán 3 flechas:
+   * **Vía 1 (Pago en línea):** Tarea en CONEST *"Procesar pago en línea con Banco"*. 
+   * **Vía 2 (Taquilla):** Tarea en el carril **Operador - Taquilla** *"Recibir pago presencial"*.
+   * **Vía 3 (Depósito/Transferencia):** Tarea en el carril **Operador - Taquilla** *"Validar comprobante de depósito/transferencia"*.
+3. **Unificación:** Las tres vías se unen en una compuerta en el carril **CONEST** que avanza a la Tarea: *"Generar planilla de pre-inscripción"*.
+
+---
+
+## Fase 4: Confirmación Presencial (Regla de los 3 días)
+1. **Compuerta Basada en Eventos (Rombo con pentágono/círculo dentro):** Desde la generación de la planilla en CONEST, conecta a esta compuerta para evaluar el tiempo.
+2. Salen dos caminos de esta compuerta:
+   * **Camino de Éxito:** Conecta a un **Evento de Recepción de Mensaje (Círculo con sobre blanco)** en el carril del **Operador - Taquilla**. Nómbralo *"Recibe planilla confirmada en Taquilla"*.
+   * **Camino de Tiempo Agotado:** Conecta a un **Evento Temporizador (Círculo con reloj)**. Configúralo con *"3 días hábiles"*. Si el tiempo pasa, lleva a una tarea en CONEST *"Anular pre-inscripción"* y luego a un Evento de Fin (Círculo rojo).
+3. Si el operador recibe la planilla a tiempo, conecta esa acción a una Tarea en **CONEST**: *"Confirmar inscripción definitiva"*.
+4. **Evento de Fin (Círculo rojo):** Nómbralo *"Estudiante Inscrito"*.
+
+---
+
+## Fase 5: Retiro de Materias (Regla de los 30 días)
+Como este es un proceso que puede o no ocurrir *después* de estar inscrito, la mejor práctica BPMN es modelarlo como un **Subproceso Expandido** o una sección paralela.
+
+1. Debajo del flujo principal (dentro del mismo Pool), crea un evento de inicio nuevo llamado *"Desea retirar materia"*.
+2. **Tarea del Estudiante:** *"Solicitar retiro de materia"*.
+3. Conecta a una **Compuerta Exclusiva** en CONEST: *"¿Han pasado menos de 30 días?"*.
+   * **Si es NO (Más de 30 días):** Tarea *"Rechazar solicitud"* -> Evento de Fin.
+   * **Si es SÍ (Menos de 30 días):** Conecta a una Tarea en el carril de **Sra. Úrsula - Escuela** (ya que ella recibe los cambios/cartas): *"Recibir solicitud de retiro (Presencial)"*.
+4. Conecta a una Tarea en **CONEST**: *"Actualizar estatus académico (Sin devolución de dinero)"*.
+5. **Evento de Fin (Círculo rojo):** Nómbralo *"Materia retirada"*.
+
+---
+
+## Consejos Finales para la Entrega
+* **No olvides los íconos de las tareas:** En Bonita, selecciona una Tarea, ve al panel de propiedades (abajo) y en "General" asegúrate de marcar si es una **Tarea de Usuario** (aparecerá un ícono de una personita) o una **Tarea de Servicio/Script** (aparecerá un ícono de engranajes para las tareas de CONEST que son automáticas).
+* Cuando termines, ajusta las líneas para que se vean ordenadas y sin cruces extraños. Utiliza la opción **Exportar como imagen** de Bonita Studio y pégala en tu documento PDF explicando brevemente la lógica que aplicaste.
+```eof
+
+¡Ahí tienes la estructura completa! He diseñado el flujo de manera que cumpla con todos los requisitos que me mencionaste (interacciones presenciales, validación de créditos, métodos de pago, límite de 3 días para formalizar y el subproceso del retiro sin devolución).
+
+Si mientras usas Bonita Studio no encuentras algún símbolo (como la compuerta de eventos temporizadores), avísame y te explico cómo configurarla en el panel de herramientas. ¡Mucho éxito con esa tarea!

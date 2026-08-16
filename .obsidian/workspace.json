@@ -1,0 +1,258 @@
+{
+  "main": {
+    "id": "e332e7a39e14b889",
+    "type": "split",
+    "children": [
+      {
+        "id": "159db6eb8ef0c2fa",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ea7651bf664fd817",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03-crm-scm/clase_unidad3.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "clase_unidad3"
+            },
+            "group": "220b1784903c349a"
+          }
+        ]
+      },
+      {
+        "id": "ac6c3a1ecc591280",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "82fb6f4dca0cd42e",
+            "type": "leaf",
+            "state": {
+              "type": "localgraph",
+              "state": {
+                "file": "03-crm-scm/clase_unidad3.md",
+                "options": {
+                  "collapse-filter": false,
+                  "search": "",
+                  "localJumps": 1,
+                  "localBacklinks": true,
+                  "localForelinks": true,
+                  "localInterlinks": true,
+                  "showTags": true,
+                  "showAttachments": false,
+                  "hideUnresolved": false,
+                  "collapse-color-groups": true,
+                  "colorGroups": [],
+                  "collapse-display": false,
+                  "showArrow": true,
+                  "textFadeMultiplier": 0,
+                  "nodeSizeMultiplier": 1.29947916666667,
+                  "lineSizeMultiplier": 1.63125,
+                  "collapse-forces": false,
+                  "centerStrength": 0.479166666666667,
+                  "repelStrength": 10.2083333333333,
+                  "linkStrength": 0.588541666666667,
+                  "linkDistance": 275,
+                  "scale": 1,
+                  "close": true
+                }
+              },
+              "icon": "lucide-git-fork",
+              "title": "Gráfico de clase_unidad3"
+            },
+            "group": "220b1784903c349a"
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e4dbb5a6c877aea1",
+    "type": "split",
+    "children": [
+      {
+        "id": "4e0e93874ca0e0bc",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bf2c39f94a8e9285",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "1123f54e5b835162",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "tag:#parcial/parcial1",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "0f5d95b995edf232",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "a767c206395c89dc",
+    "type": "split",
+    "children": [
+      {
+        "id": "2597a808685336e0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "64543d3484561127",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "03-crm-scm/clase_unidad3.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes de clase_unidad3"
+            }
+          },
+          {
+            "id": "83d553381ce6371e",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "03-crm-scm/clase_unidad3.md",
+                "linksCollapsed": true,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes de clase_unidad3"
+            }
+          },
+          {
+            "id": "642b95820b9ef801",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "2e5d863c788d2782",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "347c24221d23bf66",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "03-crm-scm/clase_unidad3.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema de clase_unidad3"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "ea7651bf664fd817",
+  "lastOpenFiles": [
+    "02-erp/clase_unidad2.md",
+    "Bienvenido.md",
+    "Sin título.base",
+    "02-erp/repaso/flashcards_unidad2.md",
+    "Sin nombre",
+    "04-bpm/clase_unidad4.md",
+    "docs/superpowers/specs/2026-06-07-caso-scm-telecom.md",
+    "01-conceptualizacion/clase_unidad1.md",
+    "04-bpm/clase_unidad4_obsi.pdf",
+    "04-bpm/repaso/flashcards_unidad4.md",
+    "04-bpm/repaso",
+    "03-crm-scm/repaso/flashcards_unidad3.md",
+    "03-crm-scm/repaso",
+    "02-erp/repaso",
+    "01-conceptualizacion/repaso/flashcards_unidad1.md",
+    "01-conceptualizacion/repaso",
+    "docs/superpowers/plans/2026-06-07-plan-autoevaluacion-flashcards.md",
+    "docs/superpowers/plans/2026-06-07-plan-optimizacion-obsidian.md",
+    "04-bpm/clase_unidad4.pdf",
+    "04-bpm/clase_unidad4_tmp.html",
+    "04-bpm/recursos/Imagenes/capacidades-esenciales-bpm.png",
+    "04-bpm/recursos/Guia bpm final.pdf",
+    "05-bi/recursos/gestion_bi.md"
+  ]
+}
